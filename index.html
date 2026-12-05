@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Magic Detail · Paint Protection and Detailing, Timperley, Altrincham</title>
+<meta name="description" content="Magic Detail is a single specialist studio in Timperley, Altrincham, for paint protection film, ceramic coatings, paint correction and detailing. Every car is inspected before any work is agreed. By appointment only.">
+<meta property="og:title" content="Magic Detail · Timperley, Altrincham">
+<meta property="og:description" content="Paint protection film, ceramic coatings and inspection-led paint correction from one specialist studio. Nothing is quoted from a description.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0b0b'/%3E%3Ctext x='16' y='23' font-family='Arial Black,Arial' font-size='17' fill='%23f2efe9' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0b0b0b;
+  --paper:#f2efe9;
+  --paper-2:#e9e5dc;
+  --signal:#ff4d00;
+  --rule:1px solid var(--ink);
+  --rule-paper:1px solid rgba(242,239,233,.28);
+}
+*{margin:0;padding:0;box-sizing:border-box;border-radius:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'Archivo',Arial,sans-serif;
+  font-size:17px;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+img{display:block;max-width:100%}
+a{color:inherit}
+.mono{font-family:'IBM Plex Mono',monospace}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+
+/* ---------- top index bar ---------- */
+.topbar{border-bottom:var(--rule);position:sticky;top:0;background:var(--paper);z-index:50}
+.topbar-in{display:flex;align-items:stretch;justify-content:space-between;max-width:1240px;margin:0 auto}
+.brand{
+  font-family:'Anton',sans-serif;font-size:22px;letter-spacing:.04em;
+  padding:12px 20px 10px 20px;border-right:var(--rule);text-decoration:none;line-height:1;
+  display:flex;align-items:center;gap:10px;
+}
+.brand .dot{width:10px;height:10px;background:var(--signal);flex:none}
+.top-meta{display:flex;align-items:stretch;font-family:'IBM Plex Mono',monospace;font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+.top-meta span{display:flex;align-items:center;padding:0 16px;border-left:var(--rule)}
+.top-meta a{display:flex;align-items:center;padding:0 16px;border-left:var(--rule);text-decoration:none;background:var(--ink);color:var(--paper)}
+.top-meta .hide-m{display:flex}
+@media(max-width:860px){.top-meta .hide-m{display:none}.brand{font-size:19px}}
+
+/* ---------- billboard hero ---------- */
+.hero{border-bottom:var(--rule)}
+.hero-kicker{
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  font-family:'IBM Plex Mono',monospace;font-size:12.5px;text-transform:uppercase;letter-spacing:.1em;
+  padding:16px 0 0;
+}
+.hero-kicker b{color:var(--signal);font-weight:600}
+.billboard{
+  font-family:'Anton',sans-serif;text-transform:uppercase;line-height:.94;letter-spacing:.005em;
+  font-size:clamp(58px,12.5vw,168px);padding:18px 0 8px;
+}
+.billboard .row{display:block}
+.billboard .accent{color:var(--signal)}
+.hero-sub{
+  display:grid;grid-template-columns:1.2fr .8fr;gap:0;border-top:var(--rule);margin-top:14px;
+}
+.hero-sub p{padding:20px 24px 22px 0;font-size:19px;max-width:56ch}
+.hero-sub .cta-cell{border-left:var(--rule);padding:20px 0 22px 24px;display:flex;flex-direction:column;gap:12px;justify-content:center}
+@media(max-width:760px){.hero-sub{grid-template-columns:1fr}.hero-sub .cta-cell{border-left:none;border-top:var(--rule);padding:18px 0 22px}}
+.btn{
+  display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:14px;font-weight:600;
+  text-transform:uppercase;letter-spacing:.1em;text-decoration:none;text-align:center;
+  padding:16px 22px;border:var(--rule);background:var(--ink);color:var(--paper);
+  position:relative;overflow:hidden;cursor:pointer;
+  transition:transform 150ms ease-out, background-color 150ms ease-out, color 150ms ease-out;
+  -webkit-tap-highlight-color:transparent;
+}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn .shine{
+  position:absolute;top:0;left:-70%;width:45%;height:100%;
+  background:linear-gradient(100deg,transparent,rgba(242,239,233,.35),transparent);
+  transform:skewX(-18deg);pointer-events:none;
+}
+.btn:not(:disabled):active{transform:scale(.96)}
+@media(hover:hover){
+  .btn:hover{background:var(--signal);color:var(--paper);border-color:var(--ink)}
+  .btn.ghost:hover{background:var(--ink);color:var(--paper)}
+}
+
+/* ---------- photo strip ---------- */
+.strip{display:grid;grid-template-columns:1.35fr 1fr;border-bottom:var(--rule)}
+.frame{overflow:hidden;position:relative}
+.frame img{width:100%;height:100%;object-fit:cover;outline:1px solid rgba(0,0,0,.1);outline-offset:-1px}
+.frame.tall img{aspect-ratio:4/3}
+.frame.side{border-left:var(--rule)}
+.frame figcaption{
+  position:absolute;left:0;bottom:0;background:var(--ink);color:var(--paper);
+  font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;
+  padding:8px 12px;
+}
+@media(max-width:760px){.strip{grid-template-columns:1fr}.frame.side{border-left:none;border-top:var(--rule)}}
+
+/* ---------- ticker ---------- */
+.ticker{background:var(--ink);color:var(--paper);overflow:hidden;border-bottom:var(--rule)}
+.ticker-track{display:flex;width:max-content;animation:ticker 30s linear infinite}
+.ticker-track span{
+  font-family:'Anton',sans-serif;font-size:20px;letter-spacing:.06em;text-transform:uppercase;
+  padding:12px 0;white-space:nowrap;
+}
+.ticker-track .sep{color:var(--signal);padding:12px 18px;font-family:'Anton',sans-serif;font-size:20px}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ---------- sections ---------- */
+section{border-bottom:var(--rule)}
+.sec-head{display:flex;align-items:baseline;gap:18px;padding:44px 0 6px;flex-wrap:wrap}
+.sec-idx{font-family:'IBM Plex Mono',monospace;font-size:14px;font-weight:600;color:var(--signal);letter-spacing:.1em}
+.sec-title{font-family:'Anton',sans-serif;font-size:clamp(36px,6vw,64px);text-transform:uppercase;line-height:1;letter-spacing:.01em}
+.sec-note{margin-left:auto;font-family:'IBM Plex Mono',monospace;font-size:12.5px;text-transform:uppercase;letter-spacing:.08em;max-width:300px;text-align:right}
+@media(max-width:760px){.sec-note{margin-left:0;text-align:left}}
+
+/* manifesto rows */
+.rows{border-top:var(--rule);margin-top:26px}
+.mrow{
+  display:grid;grid-template-columns:90px 1fr 1fr;gap:20px;align-items:baseline;
+  padding:22px 10px;border-bottom:var(--rule);
+  transition:background-color 200ms ease-out;
+}
+.mrow:last-child{border-bottom:none}
+.mrow .n{font-family:'IBM Plex Mono',monospace;font-size:14px;font-weight:600;color:var(--signal)}
+.mrow h3{font-family:'Anton',sans-serif;font-size:clamp(22px,3.2vw,34px);text-transform:uppercase;line-height:1.05;font-weight:400}
+.mrow p{font-size:16.5px;max-width:52ch}
+@media(max-width:760px){.mrow{grid-template-columns:52px 1fr}.mrow p{grid-column:2}}
+
+/* service index */
+.srow{
+  display:grid;grid-template-columns:90px 1fr auto;gap:20px;align-items:center;
+  padding:20px 10px;border-bottom:var(--rule);
+  transition:background-color 250ms ease-out;
+}
+.srow:last-child{border-bottom:none}
+.srow .n{font-family:'IBM Plex Mono',monospace;font-size:14px;font-weight:600}
+.srow h3{font-family:'Anton',sans-serif;font-size:clamp(24px,4vw,42px);text-transform:uppercase;line-height:1;font-weight:400}
+.srow p{font-size:15.5px;margin-top:6px;max-width:64ch}
+.srow .tag{
+  font-family:'IBM Plex Mono',monospace;font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  border:var(--rule);padding:8px 10px;white-space:nowrap;background:var(--paper);
+  transition:background-color 250ms ease-out,color 250ms ease-out;
+}
+.srow.lit{background:var(--ink);color:var(--paper)}
+.srow.lit .n{color:var(--signal)}
+.srow.lit .tag{background:var(--signal);color:var(--paper);border-color:var(--paper)}
+@media(max-width:760px){.srow{grid-template-columns:52px 1fr}.srow .tag{grid-column:2;justify-self:start}}
+
+/* coverage blocks */
+.cover{display:grid;grid-template-columns:repeat(3,1fr);border-top:var(--rule);margin-top:26px}
+.cover .cell{padding:26px 22px 30px;border-right:var(--rule)}
+.cover .cell:last-child{border-right:none}
+.cover .n{font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600;color:var(--signal);letter-spacing:.1em}
+.cover h3{font-family:'Anton',sans-serif;font-size:clamp(26px,3.4vw,38px);text-transform:uppercase;line-height:1.02;font-weight:400;margin:10px 0 12px}
+.cover ul{list-style:none}
+.cover li{padding:9px 0;border-top:1px solid rgba(11,11,11,.25);font-size:15.5px;display:flex;gap:10px}
+.cover li::before{content:"";width:8px;height:8px;background:var(--signal);flex:none;margin-top:8px}
+.cover .foot{margin-top:14px;font-family:'IBM Plex Mono',monospace;font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+@media(max-width:860px){.cover{grid-template-columns:1fr}.cover .cell{border-right:none;border-bottom:var(--rule)}.cover .cell:last-child{border-bottom:none}}
+
+/* process */
+.process{display:grid;grid-template-columns:repeat(4,1fr);border-top:var(--rule);margin-top:26px}
+.process .step{padding:24px 20px 28px;border-right:var(--rule)}
+.process .step:last-child{border-right:none}
+.process .big{font-family:'Anton',sans-serif;font-size:56px;line-height:1;color:var(--paper);-webkit-text-stroke:2px var(--ink)}
+.process h3{font-family:'Anton',sans-serif;font-size:20px;text-transform:uppercase;font-weight:400;margin:12px 0 8px;line-height:1.1}
+.process p{font-size:15px}
+@media(max-width:860px){.process{grid-template-columns:1fr 1fr}.process .step{border-bottom:var(--rule)}}
+@media(max-width:520px){.process{grid-template-columns:1fr}.process .step{border-right:none}}
+
+/* studio chapter (black) */
+.black{background:var(--ink);color:var(--paper)}
+.black .sec-title{color:var(--paper)}
+.black .rows{border-top:var(--rule-paper)}
+.black .mrow{border-bottom:var(--rule-paper)}
+.black .mrow:last-child{border-bottom:none}
+.black .sec-note{color:rgba(242,239,233,.75)}
+.studio-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:26px;border-top:var(--rule-paper)}
+.studio-grid .frame{border-right:var(--rule-paper)}
+.studio-grid .frame img{aspect-ratio:4/3}
+.facts{padding:6px 0 6px 28px}
+.facts .frow{display:flex;justify-content:space-between;gap:18px;padding:15px 0;border-bottom:var(--rule-paper);font-size:15.5px}
+.facts .frow:last-child{border-bottom:none}
+.facts .k{font-family:'IBM Plex Mono',monospace;font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:rgba(242,239,233,.7);padding-top:3px;white-space:nowrap}
+.facts .v{text-align:right;font-weight:600}
+.facts a{color:var(--paper)}
+@media(max-width:860px){.studio-grid{grid-template-columns:1fr}.studio-grid .frame{border-right:none}.facts{padding:10px 0 0}}
+
+/* FAQ */
+.faq{border-top:var(--rule);margin-top:26px}
+.faq-item{border-bottom:var(--rule)}
+.faq-item:last-child{border-bottom:none}
+.faq-q{
+  width:100%;background:none;border:none;cursor:pointer;text-align:left;color:var(--ink);
+  display:grid;grid-template-columns:70px 1fr auto;gap:16px;align-items:center;
+  padding:20px 10px;font-family:'Archivo',sans-serif;
+  -webkit-tap-highlight-color:transparent;
+}
+.faq-q .n{font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600;color:var(--signal)}
+.faq-q .q{font-family:'Anton',sans-serif;font-size:clamp(19px,2.6vw,26px);text-transform:uppercase;line-height:1.1}
+.faq-q .plus{font-family:'IBM Plex Mono',monospace;font-size:22px;font-weight:600;transition:transform 250ms ease-out}
+.faq-item.open .plus{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height 350ms ease-out}
+.faq-a p{padding:0 10px 22px 96px;font-size:16px;max-width:70ch}
+@media(max-width:760px){.faq-q{grid-template-columns:44px 1fr auto}.faq-a p{padding-left:10px}}
+
+/* booking form */
+.book-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:0;border-top:var(--rule);margin-top:26px}
+.book-side{padding:26px 26px 30px 0;border-right:var(--rule)}
+.book-side h3{font-family:'Anton',sans-serif;font-size:clamp(26px,3.4vw,40px);text-transform:uppercase;line-height:1.05;font-weight:400}
+.book-side p{margin-top:14px;font-size:16px;max-width:44ch}
+.book-side .alt{margin-top:22px;border-top:var(--rule);padding-top:16px;font-family:'IBM Plex Mono',monospace;font-size:13.5px;line-height:2}
+.book-side .alt a{font-weight:600}
+form{padding:10px 0 30px 26px}
+.frow-form{display:grid;grid-template-columns:56px 1fr;gap:16px;align-items:end;padding:13px 0;border-bottom:1px solid rgba(11,11,11,.25)}
+.frow-form .n{font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600;color:var(--signal);padding-bottom:12px}
+.frow-form label{display:block;font-family:'IBM Plex Mono',monospace;font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px}
+.frow-form input,.frow-form select,.frow-form textarea{
+  width:100%;background:transparent;border:none;border-bottom:2px solid var(--ink);
+  font-family:'Archivo',sans-serif;font-size:17px;font-weight:500;color:var(--ink);
+  padding:8px 2px;outline:none;
+}
+.frow-form textarea{resize:vertical;min-height:44px}
+.frow-form input:focus,.frow-form select:focus,.frow-form textarea:focus{border-bottom-color:var(--signal)}
+.frow-2{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.frow-2 .frow-form:first-child{padding-right:20px}
+.submit-row{padding-top:24px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.submit-row .btn{flex:1;min-width:220px;font-size:15px;padding:18px 22px}
+.form-note{font-family:'IBM Plex Mono',monospace;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.confirm{
+  display:none;border:2px solid var(--ink);background:var(--paper-2);
+  padding:24px;margin:24px 0 30px 26px;
+}
+.confirm.show{display:block}
+.confirm .ref{font-family:'Anton',sans-serif;font-size:34px;text-transform:uppercase;line-height:1}
+.confirm p{margin-top:10px;font-size:16px;max-width:56ch}
+.confirm .btn{margin-top:16px}
+@media(max-width:860px){
+  .book-grid{grid-template-columns:1fr}
+  .book-side{border-right:none;border-bottom:var(--rule);padding:26px 0}
+  form{padding-left:0}
+  .confirm{margin-left:0}
+  .frow-2{grid-template-columns:1fr}
+  .frow-2 .frow-form:first-child{padding-right:0}
+}
+
+/* footer */
+footer{background:var(--ink);color:var(--paper)}
+.foot-word{
+  font-family:'Anton',sans-serif;font-size:clamp(52px,11.5vw,150px);line-height:.95;
+  text-transform:uppercase;padding:38px 0 6px;letter-spacing:.01em;
+}
+.foot-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;border-top:var(--rule-paper);padding:26px 0 8px}
+.foot-grid h4{font-family:'IBM Plex Mono',monospace;font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:rgba(242,239,233,.65);margin-bottom:10px;font-weight:500}
+.foot-grid p,.foot-grid a{font-size:16px;line-height:1.7}
+.foot-grid a{text-decoration:none;border-bottom:1px solid var(--signal)}
+.credit{border-top:var(--rule-paper);padding:16px 0 22px;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.06em;color:rgba(242,239,233,.7);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+@media(max-width:760px){.foot-grid{grid-template-columns:1fr}}
+
+/* entrance reveals: initial states are set by JS only */
+.rv{transition:opacity 300ms ease-out,transform 300ms ease-out}
+.rv.pre{opacity:0;transform:translateY(12px)}
+
+/* continuous photo zoom */
+@keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.09)}}
+.kb{animation:kenburns 18s ease-in-out infinite alternate}
+@keyframes shinepass{0%{left:-70%}55%{left:130%}100%{left:130%}}
+.btn .shine{animation:shinepass 4.5s ease-in-out infinite}
+
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .kb,.ticker-track,.btn .shine{animation:none}
+  .rv{transition:none}
+  .faq-a{transition:none}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#top"><span class="dot"></span>MAGIC&nbsp;DETAIL</a>
+    <div class="top-meta">
+      <span class="hide-m">Timperley · Altrincham · Cheshire</span>
+      <span class="hide-m">One studio · No branches</span>
+      <a href="tel:+447786385538">07786 385538</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- BILLBOARD -->
+  <div class="hero">
+    <div class="wrap">
+      <div class="hero-kicker">
+        <span><b>Index 00</b> &nbsp;Paint protection and detailing studio</span>
+        <span>By appointment only · No walk-ins</span>
+      </div>
+      <h1 class="billboard">
+        <span class="row">Protect.</span>
+        <span class="row accent">Enhance.</span>
+        <span class="row">Preserve.</span>
+      </h1>
+      <div class="hero-sub">
+        <p>Paint protection film, ceramic coatings and inspection-led paint correction, carried out by one specialist at a purpose-built studio in Timperley, a few minutes from Altrincham. Nothing here is quoted from a description. The car is inspected first, then the work is agreed.</p>
+        <div class="cta-cell">
+          <a class="btn" href="#book">Book an inspection<span class="shine"></span></a>
+          <a class="btn ghost" href="#services">Read the service index</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHOTO STRIP -->
+  <div class="strip">
+    <figure class="frame tall">
+      <img class="kb" src="https://images.squarespace-cdn.com/content/v1/5ebbd23970532a0b17fb1a6d/1643205457824-HRUG7HV3J88A6RYWHK48/IMG_4976.JPG?format=1500w" alt="Clear paint protection film being applied to a car at the Magic Detail studio in Timperley">
+      <figcaption>Fig. 01 · Film installation, Timperley studio</figcaption>
+    </figure>
+    <figure class="frame side">
+      <img class="kb" src="https://i.ibb.co/vv4JRHkm/234-DSCF9495.jpg" alt="Paint correction in progress under studio inspection lighting at Magic Detail">
+      <figcaption>Fig. 02 · Correction under inspection light</figcaption>
+    </figure>
+  </div>
+
+  <!-- TICKER -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track" id="tickerTrack">
+      <span>Inspection first</span><span class="sep">·</span>
+      <span>Quoted after inspection</span><span class="sep">·</span>
+      <span>One studio, no branches</span><span class="sep">·</span>
+      <span>Appointment only</span><span class="sep">·</span>
+      <span>Protect · Enhance · Preserve</span><span class="sep">·</span>
+    </div>
+  </div>
+
+  <!-- 01 THE RULE -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="sec-idx">01</span>
+        <h2 class="sec-title">The Rule</h2>
+        <span class="sec-note">How every job starts, without exception</span>
+      </div>
+      <div class="rows">
+        <div class="mrow rv">
+          <span class="n">R.01</span>
+          <h3>Inspected first</h3>
+          <p>Every vehicle is cleaned, decontaminated and inspected under specialist lighting before any paint work is agreed. Swirls, haze, previous paintwork and paint depth are checked on the car itself, not guessed from photographs.</p>
+        </div>
+        <div class="mrow rv">
+          <span class="n">R.02</span>
+          <h3>Quoted after inspection</h3>
+          <p>There is no price list to pick from, because the right treatment depends on the condition of the paint, how the car is used and how long you intend to keep it. The price follows the inspection, and it is confirmed before the car is booked in.</p>
+        </div>
+        <div class="mrow rv">
+          <span class="n">R.03</span>
+          <h3>One pair of hands</h3>
+          <p>Magic Detail is Matt Philpott, a specialist with training and accreditation from SunTek, Modesta and Labocosmetica. The person who inspects your car is the person who prepares and protects it.</p>
+        </div>
+        <div class="mrow rv">
+          <span class="n">R.04</span>
+          <h3>Appointment only</h3>
+          <p>Work is arranged in advance and carried out at the Timperley studio, so your vehicle gets the time it needs rather than a place in a queue. There are no walk-in slots and no satellite units.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 SERVICE INDEX -->
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="sec-idx">02</span>
+        <h2 class="sec-title">Service Index</h2>
+        <span class="sec-note">Every line reads the same on price: quoted after inspection</span>
+      </div>
+      <div class="rows" id="serviceIndex">
+        <article class="srow rv">
+          <span class="n">S.01</span>
+          <div>
+            <h3>Paint Protection Film</h3>
+            <p>Clear, self-healing film that absorbs stone chips, road debris and light scuffs. It handles impact, which is why owners often add a ceramic coating over the top.</p>
+          </div>
+          <span class="tag">Quoted after inspection</span>
+        </article>
+        <article class="srow rv">
+          <span class="n">S.02</span>
+          <div>
+            <h3>Ceramic Coatings</h3>
+            <p>Applied once the paint is clean and, where needed, corrected. Adds gloss, hydrophobic water behaviour and easier washing, so the car stays cleaner for longer.</p>
+          </div>
+          <span class="tag">Quoted after inspection</span>
+        </article>
+        <article class="srow rv">
+          <span class="n">S.03</span>
+          <div>
+            <h3>Paint Correction</h3>
+            <p>Inspection-led machine polishing. Paint depth is measured and test sections are run first, so the stages match your car rather than a fixed routine.</p>
+          </div>
+          <span class="tag">Quoted after inspection</span>
+        </article>
+        <article class="srow rv">
+          <span class="n">S.04</span>
+          <div>
+            <h3>Enhancement Detail</h3>
+            <p>A single polishing stage to lift gloss on a well-kept car with light marring, finished with protection suited to how the car is used.</p>
+          </div>
+          <span class="tag">Quoted after inspection</span>
+        </article>
+        <article class="srow rv">
+          <span class="n">S.05</span>
+          <div>
+            <h3>New Car Protection</h3>
+            <p>A new car is not automatically ready for protection. It is decontaminated and inspected first, so the coating or film goes onto a clean, assessed surface.</p>
+          </div>
+          <span class="tag">Quoted after inspection</span>
+        </article>
+        <article class="srow rv">
+          <span class="n">S.06</span>
+          <div>
+            <h3>Full Detailing</h3>
+            <p>The staged, condition-led process: wash, decontamination, inspection, correction where the paint needs it, then protection. Wheels, glass and interior work included as part of a full detail.</p>
+          </div>
+          <span class="tag">Quoted after inspection</span>
+        </article>
+        <article class="srow rv">
+          <span class="n">S.07</span>
+          <div>
+            <h3>Interior and Maintenance</h3>
+            <p>Interior detailing and maintenance detailing for cars already protected, keeping the finish and the coating in the condition they left the studio in.</p>
+          </div>
+          <span class="tag">Quoted after inspection</span>
+        </article>
+        <article class="srow rv">
+          <span class="n">S.08</span>
+          <div>
+            <h3>Film and Wheels</h3>
+            <p>Windscreen protection film and alloy wheel refurbishment, arranged alongside protection work where the car needs them.</p>
+          </div>
+          <span class="tag">Quoted after inspection</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 PPF COVERAGE -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="sec-idx">03</span>
+        <h2 class="sec-title">Film Coverage</h2>
+        <span class="sec-note">Three levels. The exact panels are confirmed at inspection</span>
+      </div>
+      <div class="cover">
+        <div class="cell rv">
+          <span class="n">C.01</span>
+          <h3>Full Front</h3>
+          <ul>
+            <li>Front bumper and splitter, where fitted</li>
+            <li>Full bonnet</li>
+            <li>Full front wings</li>
+            <li>Headlights and mirror backs</li>
+          </ul>
+          <p class="foot">For a well-kept car on moderate mileage</p>
+        </div>
+        <div class="cell rv">
+          <span class="n">C.02</span>
+          <h3>Extended Front</h3>
+          <ul>
+            <li>Everything in Full Front</li>
+            <li>Side skirts or rocker panels</li>
+            <li>A-pillars</li>
+            <li>Roof leading edge</li>
+          </ul>
+          <p class="foot">For motorway use and performance cars</p>
+        </div>
+        <div class="cell rv">
+          <span class="n">C.03</span>
+          <h3>Full Car</h3>
+          <ul>
+            <li>Every exterior painted surface</li>
+            <li>Patterns tailored to the vehicle</li>
+            <li>Correction before film, where needed</li>
+            <li>Coating over film, if wanted</li>
+          </ul>
+          <p class="foot">For a car you intend to keep long term</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 PROCESS -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="sec-idx">04</span>
+        <h2 class="sec-title">The Process</h2>
+        <span class="sec-note">From first message to handover</span>
+      </div>
+      <div class="process">
+        <div class="step rv">
+          <div class="big">01</div>
+          <h3>Tell us about the car</h3>
+          <p>Make, model and year, what you have noticed on the paint, and what you are hoping to achieve. Photographs help, if they are easy to take.</p>
+        </div>
+        <div class="step rv">
+          <div class="big">02</div>
+          <h3>Inspection and recommendation</h3>
+          <p>The paint is assessed under studio lighting and the suitable treatment is recommended, with coverage, timescale and price confirmed.</p>
+        </div>
+        <div class="step rv">
+          <div class="big">03</div>
+          <h3>Preparation and protection</h3>
+          <p>The car is cleaned and decontaminated, corrected where needed, then the film, coating or both are applied in the studio.</p>
+        </div>
+        <div class="step rv">
+          <div class="big">04</div>
+          <h3>Final check and aftercare</h3>
+          <p>The finish is inspected before handover, and you leave with clear aftercare advice for keeping it that way.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 STUDIO -->
+  <section class="black">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="sec-idx">05</span>
+        <h2 class="sec-title">The Studio</h2>
+        <span class="sec-note">One controlled room in Timperley. Owners travel in from across Cheshire</span>
+      </div>
+      <div class="studio-grid">
+        <figure class="frame">
+          <img class="kb" src="https://images.squarespace-cdn.com/content/v1/5ebbd23970532a0b17fb1a6d/1643205457824-HRUG7HV3J88A6RYWHK48/IMG_4976.JPG?format=1500w" alt="Paint protection film installation inside the Magic Detail studio in Timperley">
+          <figcaption>Fig. 03 · Inside the studio</figcaption>
+        </figure>
+        <div class="facts">
+          <div class="frow"><span class="k">Address</span><span class="v">31 Wentworth Avenue, Timperley, WA15 6NG</span></div>
+          <div class="frow"><span class="k">Phone</span><span class="v"><a href="tel:+447786385538">07786 385538</a></span></div>
+          <div class="frow"><span class="k">Email</span><span class="v"><a href="mailto:info@magicdetail.co.uk">info@magicdetail.co.uk</a></span></div>
+          <div class="frow"><span class="k">Visits</span><span class="v">By appointment, arranged in advance</span></div>
+          <div class="frow"><span class="k">Branches</span><span class="v">None. This studio only</span></div>
+          <div class="frow"><span class="k">Accredited</span><span class="v">SunTek · Modesta · Labocosmetica</span></div>
+          <div class="frow"><span class="k">Owners travel from</span><span class="v">Altrincham, Hale, Wilmslow, Knutsford, Prestbury, Macclesfield</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 QUESTIONS -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="sec-idx">06</span>
+        <h2 class="sec-title">Questions</h2>
+        <span class="sec-note">Asked before booking, answered plainly</span>
+      </div>
+      <div class="faq">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            <span class="n">Q.01</span>
+            <span class="q">Can you quote from my description?</span>
+            <span class="plus">+</span>
+          </button>
+          <div class="faq-a"><p>No. A description or a few photographs are enough for an initial conversation, but the reliable answer comes from looking at the paint under inspection lighting. Work and price are agreed after the car has been inspected, and confirmed before it is booked in.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            <span class="n">Q.02</span>
+            <span class="q">Can I just call in?</span>
+            <span class="plus">+</span>
+          </button>
+          <div class="faq-a"><p>Visits are by appointment, arranged in advance, so the car on the ramp has the studio to itself. Start with the inspection form below, a call to 07786 385538, or an email with your make, model and year.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            <span class="n">Q.03</span>
+            <span class="q">Does a new car need preparation?</span>
+            <span class="plus">+</span>
+          </button>
+          <div class="faq-a"><p>Yes. Paint picks up contamination in transit and storage, and a forecourt wash is not decontamination. Preparing the car properly means anything the paint already shows is found before it is sealed in under film or a coating.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            <span class="n">Q.04</span>
+            <span class="q">Coating or film, which do I need?</span>
+            <span class="plus">+</span>
+          </button>
+          <div class="faq-a"><p>They do different jobs. A ceramic coating adds gloss and easier washing but does not stop stone chips. Film absorbs impact from chips and road debris. Many owners combine them, with a coating over the film on the most exposed panels. The inspection settles which route fits your car.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            <span class="n">Q.05</span>
+            <span class="q">What should I send first?</span>
+            <span class="plus">+</span>
+          </button>
+          <div class="faq-a"><p>The make, model and year, the paint colour, roughly how and where the car is used, any marks you are concerned about, and the finish you are hoping for. That is enough to start; the inspection does the rest.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 BOOK -->
+  <section id="book">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="sec-idx">07</span>
+        <h2 class="sec-title">Book an Inspection</h2>
+        <span class="sec-note">Eight fields. The reply comes from the studio</span>
+      </div>
+      <div class="book-grid">
+        <div class="book-side">
+          <h3>Start with the car, not the price.</h3>
+          <p>Fill in the index card. It opens as a ready-written email to the studio with your reference on it. Matt replies with a tailored recommendation and an inspection date.</p>
+          <div class="alt">
+            Prefer to talk? <a href="tel:+447786385538">07786 385538</a><br>
+            Email direct: <a href="mailto:info@magicdetail.co.uk">info@magicdetail.co.uk</a><br>
+            Studio: 31 Wentworth Avenue, Timperley
+          </div>
+        </div>
+        <div>
+          <form id="bookForm" novalidate>
+            <div class="frow-2">
+              <div class="frow-form">
+                <span class="n">01</span>
+                <div><label for="f-make">Make</label><input id="f-make" name="make" type="text" placeholder="Porsche" required></div>
+              </div>
+              <div class="frow-form">
+                <span class="n">02</span>
+                <div><label for="f-model">Model</label><input id="f-model" name="model" type="text" placeholder="911 Carrera" required></div>
+              </div>
+            </div>
+            <div class="frow-2">
+              <div class="frow-form">
+                <span class="n">03</span>
+                <div><label for="f-year">Year</label><input id="f-year" name="year" type="number" min="1950" max="2027" placeholder="2024" required></div>
+              </div>
+              <div class="frow-form">
+                <span class="n">04</span>
+                <div><label for="f-service">Service</label>
+                  <select id="f-service" name="service" required>
+                    <option value="">Choose a service</option>
+                    <option>Paint Protection Film (PPF)</option>
+                    <option>Ceramic Coating</option>
+                    <option>Paint Correction</option>
+                    <option>Enhancement Detail</option>
+                    <option>New Car Protection</option>
+                    <option>Full Detailing</option>
+                    <option>Interior Detailing</option>
+                    <option>Maintenance Detailing</option>
+                    <option>Windscreen Protection Film</option>
+                    <option>Alloy Wheel Refurbishment</option>
+                    <option>Vehicle Preparation for Sale</option>
+                    <option>Not sure yet, advice needed</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <div class="frow-2">
+              <div class="frow-form">
+                <span class="n">05</span>
+                <div><label for="f-name">Your name</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
+              </div>
+              <div class="frow-form">
+                <span class="n">06</span>
+                <div><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" required></div>
+              </div>
+            </div>
+            <div class="frow-form">
+              <span class="n">07</span>
+              <div><label for="f-date">Preferred inspection date</label><input id="f-date" name="date" type="date" required></div>
+            </div>
+            <div class="frow-form">
+              <span class="n">08</span>
+              <div><label for="f-notes">What you have noticed on the paint (optional)</label><textarea id="f-notes" name="notes" placeholder="Swirls in sunlight, stone chips on the bonnet, and so on"></textarea></div>
+            </div>
+            <div class="submit-row">
+              <button class="btn" type="submit">Send inspection request<span class="shine"></span></button>
+              <span class="form-note">Opens your email, addressed to the studio</span>
+            </div>
+          </form>
+          <div class="confirm" id="confirmBox" role="status">
+            <div class="ref" id="confirmRef">MGD-0000</div>
+            <p id="confirmText">Your inspection request is ready. Your email app should now open with the details written out and addressed to info@magicdetail.co.uk. The studio replies with a recommendation and an inspection date.</p>
+            <a class="btn ghost" id="confirmAgain" href="#">Open the email again</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-word">Magic Detail</div>
+    <div class="foot-grid">
+      <div>
+        <h4>Studio</h4>
+        <p>31 Wentworth Avenue<br>Timperley, Altrincham<br>Cheshire, WA15 6NG</p>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p><a href="tel:+447786385538">07786 385538</a><br><a href="mailto:info@magicdetail.co.uk">info@magicdetail.co.uk</a></p>
+      </div>
+      <div>
+        <h4>The short version</h4>
+        <p>One studio. Every car inspected first. Work quoted after inspection, carried out by appointment only.</p>
+      </div>
+    </div>
+    <div class="credit">
+      <span>Sample website built by Villesage</span>
+      <span>Magic Detail · Timperley, Altrincham</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* duplicate ticker content so the loop is seamless */
+  var track = document.getElementById('tickerTrack');
+  track.innerHTML += track.innerHTML;
+
+  /* entrance reveals: initial hidden state is applied here, in JS only,
+     so the page reads fully with JavaScript off */
+  var rvEls = document.querySelectorAll('.rv');
+  if(!reduced && 'IntersectionObserver' in window){
+    rvEls.forEach(function(el){ el.classList.add('pre'); });
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.remove('pre'); io.unobserve(e.target); }
+      });
+    },{threshold:.12});
+    rvEls.forEach(function(el){ io.observe(el); });
+  }
+
+  /* service index: one row stays lit, cycling down the index.
+     Skipped under reduced motion. */
+  if(!reduced){
+    var rows = document.querySelectorAll('#serviceIndex .srow');
+    var i = 0;
+    if(rows.length){
+      rows[0].classList.add('lit');
+      setInterval(function(){
+        rows[i].classList.remove('lit');
+        i = (i + 1) % rows.length;
+        rows[i].classList.add('lit');
+      }, 1600);
+    }
+  }
+
+  /* FAQ accordion, one open at a time */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var btn = item.querySelector('.faq-q');
+    var panel = item.querySelector('.faq-a');
+    btn.addEventListener('click', function(){
+      var isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(function(other){
+        other.classList.remove('open');
+        other.querySelector('.faq-a').style.maxHeight = '0px';
+        other.querySelector('.faq-q').setAttribute('aria-expanded','false');
+      });
+      if(!isOpen){
+        item.classList.add('open');
+        panel.style.maxHeight = panel.scrollHeight + 'px';
+        btn.setAttribute('aria-expanded','true');
+      }
+    });
+  });
+
+  /* booking form: date cannot be in the past */
+  var dateInput = document.getElementById('f-date');
+  var today = new Date();
+  var iso = today.toISOString().split('T')[0];
+  dateInput.min = iso;
+
+  var form = document.getElementById('bookForm');
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    if(!form.checkValidity()){ form.reportValidity(); return; }
+    var ref = 'MGD-' + Math.floor(1000 + Math.random() * 9000);
+    var make = document.getElementById('f-make').value.trim();
+    var model = document.getElementById('f-model').value.trim();
+    var year = document.getElementById('f-year').value.trim();
+    var service = document.getElementById('f-service').value;
+    var name = document.getElementById('f-name').value.trim();
+    var phone = document.getElementById('f-phone').value.trim();
+    var date = dateInput.value;
+    var notes = document.getElementById('f-notes').value.trim();
+
+    var lines = [
+      'Inspection booking request ' + ref,
+      '',
+      'Vehicle: ' + make + ' ' + model + ' (' + year + ')',
+      'Service: ' + service,
+      'Preferred inspection date: ' + date,
+      'Name: ' + name,
+      'Phone: ' + phone
+    ];
+    if(notes){ lines.push('Noticed on the paint: ' + notes); }
+    lines.push('');
+    lines.push('Sent from the Magic Detail sample website.');
+
+    var href = 'mailto:info@magicdetail.co.uk'
+      + '?subject=' + encodeURIComponent('Inspection booking ' + ref + ': ' + make + ' ' + model)
+      + '&body=' + encodeURIComponent(lines.join('\n'));
+
+    var box = document.getElementById('confirmBox');
+    document.getElementById('confirmRef').textContent = ref;
+    document.getElementById('confirmAgain').setAttribute('href', href);
+    box.classList.add('show');
+    box.scrollIntoView({behavior: reduced ? 'auto' : 'smooth', block: 'center'});
+    window.location.href = href;
+  });
+})();
+</script>
+</body>
+</html>
